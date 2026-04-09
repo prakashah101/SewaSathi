@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dashboard - SewaSathi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="/" class="logo"><i class="fas fa-tools"></i> SewaSathi <span style="font-size:0.5em;padding:2px 6px;background:var(--primary);color:white;border-radius:4px;margin-left:5px;vertical-align:middle;">PRO</span></a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="#" class="active">Inbox</a>
+                <a href="#" onclick="logout()" class="nav-btn">Logout</a>
+            </div>
+            <button class="hamburger" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" onclick="closeMobileMenu()"><i class="fas fa-times"></i></button>
+        <a href="/">Home</a>
+        <a href="#">Inbox</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div style="margin-bottom:30px;text-align:center;">
+                <div class="worker-avatar" style="width:60px;height:60px;font-size:1.4rem;">W</div>
+                <h4 style="margin-top:10px;" id="workerName">Worker Name</h4>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Verified Professional <i class="fas fa-check-circle" style="color:var(--success)"></i></div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active"><i class="fas fa-inbox"></i> Inbox & Requests</a>
+                <a href="#"><i class="fas fa-chart-line"></i> Earnings Report</a>
+                <a href="#"><i class="fas fa-user-cog"></i> Edit Profile</a>
+                <a href="#"><i class="fas fa-calendar-alt"></i> Availability</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div style="margin-bottom:32px;">
+                <h2 style="font-family:var(--font-display);font-size:2rem;">Booking <span class="text-gradient">Inbox</span></h2>
+                <p style="color:var(--text-secondary);">Manage your incoming service requests and jobs</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--warning);"><i class="fas fa-envelope-open-text"></i></div>
+                    <div class="stat-number" id="pendingRequests">0</div>
+                    <div class="stat-label">New Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--info);"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-number" id="totalRequests">0</div>
+                    <div class="stat-label">Total Jobs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--success);"><i class="fas fa-check-double"></i></div>
+                    <div class="stat-number" id="completedJobs">0</div>
+                    <div class="stat-label">Completed Jobs</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--accent);"><i class="fas fa-wallet"></i></div>
+                    <div class="stat-number" id="totalEarnings">रू0</div>
+                    <div class="stat-label">Est. Earnings</div>
+                </div>
+            </div>
+
+            <div class="content-card" style="background:transparent; border:none; padding:0;">
+                <div class="filter-section">
+                    <button class="filter-btn active" data-filter="all" onclick="filterMessages('all')">All Messages</button>
+                    <button class="filter-btn" data-filter="pending" onclick="filterMessages('pending')">New Requests</button>
+                    <button class="filter-btn" data-filter="confirmed" onclick="filterMessages('confirmed')">Confirmed Upcoming</button>
+                    <button class="filter-btn" data-filter="in-progress" onclick="filterMessages('in-progress')">In Progress</button>
+                    <button class="filter-btn" data-filter="completed" onclick="filterMessages('completed')">Past Jobs</button>
+                </div>
+
+                <div id="messagesList">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadWorkerDashboard);
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services & Professionals - SewaSathi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo"><i class="fas fa-tools"></i> SewaSathi</a>
+            <div class="nav-links" id="navLinks"></div>
+            <button class="hamburger" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" onclick="closeMobileMenu()"><i class="fas fa-times"></i></button>
+        <a href="/" onclick="closeMobileMenu()">Home</a>
+        <a href="/login" onclick="closeMobileMenu()">Login</a>
+        <a href="/register" onclick="closeMobileMenu()">Register</a>
+    </div>
+
+    <div class="page-header">
+        <h1>Find <span class="text-gradient">Professionals</span></h1>
+        <p>Book verified experts for all your home service needs</p>
+    </div>
+
+    <div class="container" style="padding: 40px 24px;">
+        <div class="category-pills" id="categoryPills">
+            <!-- Loaded via JS -->
+        </div>
+
+        <div class="filter-section">
+            <div style="display:flex;align-items:center;gap:12px;margin-left:auto;">
+                <select class="filter-select" id="cityFilter" onchange="filterWorkers()">
+                    <option value="">All Cities</option>
+                    <!-- Loaded via JS -->
+                </select>
+                <select class="filter-select" id="sortFilter" onchange="filterWorkers()">
+                    <option value="rating">Highest Rated</option>
+                    <option value="price">Lowest Price</option>
+                    <option value="price-desc">Highest Price</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="workers-grid services-grid" id="workersGrid">
+            <!-- Loaded via JS -->
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Book <span class="text-gradient" id="modalWorkerName">Professional</span></h3>
+                <button class="modal-close" onclick="closeBookingModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+                <input type="hidden" id="modalWorkerId">
+                <div class="form-group">
+                    <label>Select Service</label>
+                    <select id="modalService" required></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preferred Date</label>
+                        <input type="date" id="modalDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Time</label>
+                        <select id="modalTime" required>
+                            <option value="Morning (8 AM - 12 PM)">Morning (8 AM - 12 PM)</option>
+                            <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+                            <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
+                            <option value="Flexible">Flexible</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Service Location/Address</label>
+                    <input type="text" id="modalLocation" placeholder="House number, street name, area..." required>
+                </div>
+                <div class="form-group">
+                    <label>Additional Details (Optional)</label>
+                    <textarea id="modalDesc" rows="3" placeholder="Describe what exactly needs to be done..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Estimated Amount (रू)</label>
+                    <input type="number" id="modalAmount" readonly style="font-weight:bold;color:var(--success);background:rgba(16,185,129,0.1);border-color:transparent;">
+                </div>
+                <button type="submit" class="auth-btn" style="margin-top:24px;">Confirm Booking Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border:none;padding:24px 0;">
+                <p>&copy; 2024 SewaSathi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/services.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - SewaSathi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="nav-container">
+            <a href="/" class="logo"><i class="fas fa-tools"></i> SewaSathi</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/services">Find Service</a>
+                <a href="#" onclick="logout()" class="nav-btn">Logout</a>
+            </div>
+            <button class="hamburger" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="mobile-close" onclick="closeMobileMenu()"><i class="fas fa-times"></i></button>
+        <a href="/">Home</a>
+        <a href="/services">Find Service</a>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div style="margin-bottom:30px;text-align:center;">
+                <div class="worker-avatar" style="width:60px;height:60px;font-size:1.4rem;">C</div>
+                <h4 style="margin-top:10px;" id="userName">User Name</h4>
+                <div style="font-size:0.8rem;color:var(--text-muted);">Customer</div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="/services"><i class="fas fa-search"></i> Book Service</a>
+                <a href="#"><i class="fas fa-user-cog"></i> Profile Settings</a>
+                <a href="#"><i class="fas fa-question-circle"></i> Help & Support</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div style="margin-bottom:32px;">
+                <h2 style="font-family:var(--font-display);font-size:2rem;">My <span class="text-gradient">Dashboard</span></h2>
+                <p style="color:var(--text-secondary);">Manage your service bookings</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-number" id="totalBookings">0</div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--warning);"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number" id="pendingBookings">0</div>
+                    <div class="stat-label">Pending Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--success);"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-number" id="confirmedBookings">0</div>
+                    <div class="stat-label">Confirmed/In-Progress</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color:var(--info);"><i class="fas fa-star"></i></div>
+                    <div class="stat-number" id="completedBookings">0</div>
+                    <div class="stat-label">Completed Jobs</div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                    <h3 style="margin:0;">Recent Bookings</h3>
+                    <a href="/services" class="btn btn-secondary btn-sm"><i class="fas fa-plus"></i> New Booking</a>
+                </div>
+                <div id="bookingsList">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadCustomerDashboard);
+    </script>
+</body>
+</html>

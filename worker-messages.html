@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Worker Messages - Sewa Sathi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .navbar {
+            background: #2c3e50;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #34495e;
+        }
+        
+        #profileIcon {
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .messages-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+        
+        .message-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .message-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .message-card.unread {
+            border-left: 4px solid #3498db;
+            background: #f0f7ff;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .customer-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .customer-avatar {
+            width: 40px;
+            height: 40px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .customer-name {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .message-time {
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+        
+        .booking-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 10px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-bottom: 3px;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .detail-value.amount {
+            color: #27ae60;
+            font-size: 1.2rem;
+        }
+        
+        .message-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .btn-accept {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-reject {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        
+        .badge.pending {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .badge.confirmed {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .badge.rejected {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .badge.completed {
+            background: #3498db;
+            color: white;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .no-messages {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 10px;
+            color: #7f8c8d;
+        }
+        
+        .no-messages i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+        }
+        
+        .no-messages p {
+            font-size: 1.2rem;
+        }
+        
+        .filter-section {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .filter-btn.active {
+            background: #3498db;
+            color: white;
+            border-color: #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .message-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">Sewa Sathi</div>
+        <div class="nav-links">
+            <a href="/worker-dashboard.html">Dashboard</a>
+            <a href="/worker-messages.html" class="active">Messages</a>
+            <a href="/worker-profile.html">Profile</a>
+            <div id="profileIcon" onclick="goToProfile()"></div>
+        </div>
+    </div>
+    
+    <div class="messages-container">
+        <h1>Booking Requests</h1>
+        
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="filterMessages('all')">All</button>
+            <button class="filter-btn" onclick="filterMessages('pending')">Pending</button>
+            <button class="filter-btn" onclick="filterMessages('confirmed')">Confirmed</button>
+            <button class="filter-btn" onclick="filterMessages('completed')">Completed</button>
+        </div>
+        
+        <div id="messagesList">
+            <div class="loading">Loading messages...</div>
+        </div>
+    </div>
+    
+    <script>
+        // Check authentication
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+        
+        if (!token || !user || user.role !== 'worker') {
+            window.location.href = '/login.html';
+        }
+        
+        // Set profile icon with user initial
+        document.getElementById('profileIcon').textContent = user.name ? user.name.charAt(0).toUpperCase() : 'W';
+        
+        let allMessages = [];
+        let currentFilter = 'all';
+        
+        // Load messages
+        async function loadMessages() {
+            try {
+                const response = await fetch('/api/bookings/messages', {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to load messages');
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    allMessages = data.data || [];
+                    displayMessages();
+                } else {
+                    showError(data.message || 'Failed to load messages');
+                }
+            } catch (error) {
+                console.error('Error loading messages:', error);
+                document.getElementById('messagesList').innerHTML = `
+                    <div class="no-messages">
+                        <i>⚠️</i>
+                        <p>Error loading messages. Please try again.</p>
+                        <button onclick="loadMessages()" style="margin-top: 15px; padding: 10px 20px;">Retry</button>
+                    </div>
+                `;
+            }
+        }
+        
+        // Filter messages
+        function filterMessages(filter) {
+            currentFilter = filter;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(filter)) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            displayMessages();
+        }
+        
+        // Display messages
+        function displayMessages() {
+            const container = document.getElementById('messagesList');
+            
+            // Filter messages
+            let filteredMessages = allMessages;
+            if (currentFilter !== 'all') {
+                filteredMessages = allMessages.filter(msg => 
+                    msg.booking && msg.booking.status === currentFilter
+                );
+            }
+            
+            if (!filteredMessages || filteredMessages.length === 0) {
+                container.innerHTML = `
+                    <div class="no-messages">
+                        <i>📬</i>
+                        <p>No ${currentFilter !== 'all' ? currentFilter : ''} booking requests found</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredMessages.map(msg => {
+                const booking = msg.booking || {};
+                const customer = booking.customer || {};
+                const service = booking.service || {};
+                const timeSlot = booking.timeSlot || {};
+                
+                // Mark as read if unread
+                if (!msg.isRead) {
+                    markAsRead(msg._id);
+                }
+                
+                return `
+                    <div class="message-card ${!msg.isRead ? 'unread' : ''}" data-message-id="${msg._id || ''}">
+                        <div class="message-header">
+                            <div class="customer-info">
+                                <div class="customer-avatar">
+                                    ${customer.name ? customer.name.charAt(0).toUpperCase() : 'C'}
+                                </div>
+                                <span class="customer-name">${customer.name || 'Unknown Customer'}</span>
+                            </div>
+                            <span class="message-time">${formatDate(msg.createdAt)}</span>
+                        </div>
+                        
+                        <div class="booking-details">
+                            <h3 style="margin-bottom: 10px; color: #2c3e50;">Booking Details</h3>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <span class="detail-label">Service</span>
+                                    <span class="detail-value">${service.name || 'N/A'}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Date</span>
+                                    <span class="detail-value">${formatDate(booking.date, true)}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Time</span>
+                                    <span class="detail-value">${timeSlot.start || 'N/A'} - ${timeSlot.end || 'N/A'}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Location</span>
+                                    <span class="detail-value">${booking.location ? booking.location.city || 'N/A' : 'N/A'}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Amount</span>
+                                    <span class="detail-value amount">₹${booking.amount || '0'}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Contact</span>
+                                    <span class="detail-value">${customer.phone || 'N/A'}</span>
+                                </div>
+                            </div>
+                            
+                            ${booking.description ? `
+                                <div style="margin-top: 15px;">
+                                    <span class="detail-label">Description</span>
+                                    <p style="margin-top: 5px; color: #34495e;">${booking.description}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="status-badge">
+                            <span class="badge ${booking.status || 'pending'}">${booking.status || 'pending'}</span>
+                        </div>
+                        
+                        ${booking.status === 'pending' ? `
+                            <div class="message-actions">
+                                <button class="btn btn-accept" onclick="updateBookingStatus('${booking._id}', 'confirmed')">
+                                    ✓ Accept Request
+                                </button>
+                                <button class="btn btn-reject" onclick="updateBookingStatus('${booking._id}', 'rejected')">
+                                    ✗ Decline
+                                </button>
+                            </div>
+                        ` : ''}
+                        
+                        ${booking.status === 'confirmed' ? `
+                            <div class="message-actions">
+                                <button class="btn btn-accept" onclick="updateBookingStatus('${booking._id}', 'completed')">
+                                    ✓ Mark as Completed
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Format date
+        function formatDate(dateString, short = false) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            if (short) {
+                return date.toLocaleDateString();
+            }
+            return date.toLocaleString();
+        }
+        
+        // Update booking status
+        async function updateBookingStatus(bookingId, status) {
+            if (!confirm(`Are you sure you want to ${status} this booking?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/bookings/${bookingId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ status })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    alert(`Booking ${status} successfully!`);
+                    loadMessages(); // Reload messages
+                } else {
+                    alert(data.message || 'Failed to update booking');
+                }
+            } catch (error) {
+                console.error('Error updating booking:', error);
+                alert('Error updating booking. Please try again.');
+            }
+        }
+        
+        // Mark message as read
+        async function markAsRead(messageId) {
+            if (!messageId) return;
+            
+            try {
+                await fetch(`/api/bookings/messages/${messageId}/read`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+            } catch (error) {
+                console.error('Error marking message as read:', error);
+            }
+        }
+        
+        // Show error message
+        function showError(message) {
+            document.getElementById('messagesList').innerHTML = `
+                <div class="no-messages">
+                    <i>⚠️</i>
+                    <p>${message}</p>
+                    <button onclick="loadMessages()" style="margin-top: 15px; padding: 10px 20px;">Try Again</button>
+                </div>
+            `;
+        }
+        
+        // Go to profile
+        function goToProfile() {
+            window.location.href = '/worker-profile.html';
+        }
+        
+        // Load messages on page load
+        document.addEventListener('DOMContentLoaded', loadMessages);
+        
+        // Auto refresh messages every 30 seconds
+        setInterval(loadMessages, 30000);
+    </script>
+</body>
+</html>

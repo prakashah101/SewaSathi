@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SewaSathi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(10, 10, 26, 0.85); backdrop-filter: blur(8px);
+            z-index: 2000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transition: var(--transition);
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .modal-card {
+            background: var(--bg-glass); border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xl); padding: 40px; width: 100%; max-width: 420px;
+            position: relative; transform: translateY(20px) scale(0.95);
+            transition: var(--transition); box-shadow: var(--shadow-lg);
+        }
+        .modal-overlay.active .modal-card { transform: translateY(0) scale(1); }
+        .modal-close {
+            position: absolute; top: 20px; right: 20px;
+            background: none; border: none; color: var(--text-secondary);
+            font-size: 1.2rem; cursor: pointer; transition: var(--transition);
+        }
+        .modal-close:hover { color: var(--danger); }
+        .modal-header { text-align: center; margin-bottom: 24px; }
+        .modal-header h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 8px; }
+        .modal-header p { color: var(--text-secondary); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo"><i class="fas fa-tools"></i> SewaSathi</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/login" class="nav-btn">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-container" style="padding-top: 100px;">
+        <div class="auth-card" style="max-width: 600px;">
+            <div class="auth-header">
+                <i class="fas fa-user-plus"></i>
+                <h2>Create an Account</h2>
+                <p>Join SewaSathi and get started</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <i class="fas fa-user field-icon"></i>
+                        <input type="text" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <i class="fas fa-envelope field-icon"></i>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <i class="fas fa-phone field-icon"></i>
+                        <input type="tel" name="phone" placeholder="98XXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <i class="fas fa-map-marker-alt field-icon"></i>
+                        <select name="city" required>
+                            <option value="">Select City</option>
+                            <option value="Baglung">Baglung</option>
+                            <option value="Banepa">Banepa</option>
+                            <option value="Bhaktapur">Bhaktapur</option>
+                            <option value="Bharatpur">Bharatpur</option>
+                            <option value="Bhairahawa">Bhairahawa</option>
+                            <option value="Biratnagar">Biratnagar</option>
+                            <option value="Birendranagar">Birendranagar</option>
+                            <option value="Birgunj">Birgunj</option>
+                            <option value="Birtamod">Birtamod</option>
+                            <option value="Butwal">Butwal</option>
+                            <option value="Chitwan">Chitwan</option>
+                            <option value="Damak">Damak</option>
+                            <option value="Damauli">Damauli</option>
+                            <option value="Dhangadhi">Dhangadhi</option>
+                            <option value="Dhankuta">Dhankuta</option>
+                            <option value="Dharan">Dharan</option>
+                            <option value="Dhulikhel">Dhulikhel</option>
+                            <option value="Ghorahi">Ghorahi</option>
+                            <option value="Gorkha">Gorkha</option>
+                            <option value="Hetauda">Hetauda</option>
+                            <option value="Ilam">Ilam</option>
+                            <option value="Inaruwa">Inaruwa</option>
+                            <option value="Itahari">Itahari</option>
+                            <option value="Janakpur">Janakpur</option>
+                            <option value="Kathmandu">Kathmandu</option>
+                            <option value="Khandbari">Khandbari</option>
+                            <option value="Kirtipur">Kirtipur</option>
+                            <option value="Lahan">Lahan</option>
+                            <option value="Lalitpur">Lalitpur</option>
+                            <option value="Mechinagar">Mechinagar</option>
+                            <option value="Nepalgunj">Nepalgunj</option>
+                            <option value="Pokhara">Pokhara</option>
+                            <option value="Rajbiraj">Rajbiraj</option>
+                            <option value="Tikapur">Tikapur</option>
+                            <option value="Tulsipur">Tulsipur</option>
+                            <option value="Vyas">Vyas</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="otherCityInput" placeholder="Enter your city" style="display: none; margin-top: 10px;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Account Type</label>
+                    <i class="fas fa-user-tag field-icon"></i>
+                    <select name="role" id="role" required>
+                        <option value="customer">I want to hire professionals (Customer)</option>
+                        <option value="worker">I want to provide services (Worker)</option>
+                    </select>
+                </div>
+
+                <!-- Worker specific fields (hidden by default) -->
+                <div id="workerFields" style="display: none; background: rgba(0,0,0,0.1); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 15px; color: var(--primary-light);">Professional Details</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Service Category</label>
+                            <i class="fas fa-briefcase field-icon"></i>
+                            <select name="category">
+                                <option value="plumbing">Plumbing</option>
+                                <option value="electrical">Electrical</option>
+                                <option value="painting">Painting</option>
+                                <option value="cleaning">Cleaning</option>
+                                <option value="carpentry">Carpentry</option>
+                                <option value="ac">AC Repair</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Experience (Years)</label>
+                            <i class="fas fa-history field-icon"></i>
+                            <input type="number" name="experience" min="0" value="1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Hourly Rate (रू)</label>
+                        <i class="fas fa-rupee-sign field-icon"></i>
+                        <input type="number" name="hourly_rate" value="500">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Password</label>
+                        <i class="fas fa-lock field-icon"></i>
+                        <input type="password" id="password" name="password" placeholder="Create a password" required style="padding-right: 40px;">
+                        <span class="toggle-password" style="position: absolute; right: 15px; top: 40px; cursor: pointer; color: var(--text-muted);"><i class="fas fa-eye"></i></span>
+                        <div class="password-strength"><div class="password-strength-bar" id="passwordStrength"></div></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <i class="fas fa-lock field-icon"></i>
+                        <input type="password" name="confirmPassword" placeholder="Confirm password" required style="padding-right: 40px;">
+                        <span class="toggle-password" style="position: absolute; right: 15px; top: 40px; cursor: pointer; color: var(--text-muted);"><i class="fas fa-eye"></i></span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 24px; font-size: 0.85rem; color: var(--text-secondary);">
+                    <input type="checkbox" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+                </div>
+
+                <button type="submit" class="auth-btn" id="mainSubmitBtn">Send OTP & Continue</button>
+            </form>
+
+            <div class="auth-links">
+                Already have an account? <a href="/login">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Modal -->
+    <div id="otpModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeOtpModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <i class="fas fa-envelope-open-text" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h3>Verify Your Email</h3>
+                <p>We've sent a 6-digit verification code to <strong id="modalEmailDisplay"></strong>.</p>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label style="text-align: center;">Enter OTP Code</label>
+                    <input type="text" id="modalOtpInput" placeholder="123456" maxlength="6" style="text-align: center; font-size: 1.5rem; letter-spacing: 0.5rem; font-weight: bold; background: rgba(255,255,255,0.05);">
+                </div>
+                <button type="button" id="verifyRegisterBtn" class="auth-btn" style="margin-top: 15px;">Verify & Create Account</button>
+                <div style="text-align: center; margin-top: 20px; font-size: 0.9rem;">
+                    <span id="otpTimerDisplay" style="color: var(--text-secondary);">Resend code in 60s</span>
+                    <button type="button" id="modalResendBtn" style="display: none; background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer;">Resend OTP</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script>
+        // Handle 'Other' city selection
+        const citySelect = document.querySelector('select[name="city"]');
+        const otherCityInput = document.getElementById('otherCityInput');
+        if (citySelect && otherCityInput) {
+            citySelect.addEventListener('change', (e) => {
+                if (e.target.value === 'Other') {
+                    otherCityInput.style.display = 'block';
+                    otherCityInput.required = true;
+                } else {
+                    otherCityInput.style.display = 'none';
+                    otherCityInput.required = false;
+                }
+            });
+        }
+
+        // Check URL block for role pre-selection
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role');
+        if (role === 'worker') {
+            document.getElementById('role').value = 'worker';
+            document.getElementById('workerFields').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
